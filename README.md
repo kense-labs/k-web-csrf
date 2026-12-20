@@ -1,6 +1,6 @@
 # k-web-csrf
 
-K0448 · 请求来源校验 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0448 · 请求来源校验 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Web CSRF 同步令牌与同源校验：安全方法放行、变更方法强制同源与常时间双提交令牌比对及有效期检查。
 
@@ -11,7 +11,7 @@ Web CSRF 同步令牌与同源校验：安全方法放行、变更方法强制�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_csrf;`：
 
 ```sh
-k add kense-labs/k-web-csrf --version "^0.1.0"
+k add kense-labs/k-web-csrf --version "^0.1.1"
 k lock
 k audit
 ```

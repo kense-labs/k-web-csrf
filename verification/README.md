@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `8b65fb0a38bcb3a23abefb0a862a350faeed2935`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `83051a00898a62f2a73c17b2554197c139f365a5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Web CSRF 同步令牌与同源校验：安全方法放行、变更方法强制同源与常时间双提交令牌比对及有效期检查。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 14 个，为假的有 22 个。
 - 输入边界为GET/POST/PUT 方法、同源/跨源、匹配/篡改令牌与过期时刻组合。
-- 契约文件 SHA-256 为 `1353efe1e04a3dff0b75763adcfa09a3e10c42dca2e719d3b765b0c44a21521d`。
+- 契约文件 SHA-256 为 `1a235a26616e770ab7576d5c655d88a0d6eb2beb5b2bed4e6a898c9429894b8e`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `!core::ct_eq(cookie_tok, form_tok)` 改为 `core::ct_eq(cookie_tok, form_tok)` 后，第 12 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `!web_csrf_core::ct_eq(cookie_tok, form_tok)` 改为 `web_csrf_core::ct_eq(cookie_tok, form_tok)` 后，第 12 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
