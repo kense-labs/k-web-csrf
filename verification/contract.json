@@ -1,0 +1,8 @@
+{
+  "scope": "Web CSRF 同步令牌与同源校验：安全方法放行、变更方法强制同源与常时间双提交令牌比对及有效期检查。",
+  "domain": "GET/POST/PUT 方法、同源/跨源、匹配/篡改令牌与过期时刻组合。",
+  "mutant": [
+    "!core::ct_eq(cookie_tok, form_tok)",
+    "core::ct_eq(cookie_tok, form_tok)"
+  ]
+}
