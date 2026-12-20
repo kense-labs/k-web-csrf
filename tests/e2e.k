@@ -19,5 +19,16 @@ fn main() {
     // 03: isolated replay
     let r3 = web_csrf::verify_form("DELETE", "https://app.io", "https://app.io", "abcdef1234", "abcdef1234", 199, 200);
     assert(r3.ok);
+    // diagnostic coverage
+    assert(web_csrf::csrf_diagnostic(0) == "ok");
+    assert(web_csrf::csrf_diagnostic(1) == "cross_origin_rejected");
+    assert(web_csrf::csrf_diagnostic(2) == "missing_or_short_csrf_token");
+    assert(web_csrf::csrf_diagnostic(3) == "csrf_token_mismatch");
+    assert(web_csrf::csrf_diagnostic(4) == "csrf_token_expired");
+    assert(web_csrf::csrf_diagnostic(99) == "unknown_csrf_error");
+    assert(web_csrf::csrf_diagnostic(-1) == "unknown_csrf_error");
+    // edge coverage
+    let e4 = web_csrf::verify_form("POST", "https://app.io", "https://app.io", "short", "short", 100, 200);
+    assert(!e4.ok && e4.rc == 2 && web_csrf::csrf_diagnostic(e4.rc) == "missing_or_short_csrf_token");
     print("E2E OK");
 }
