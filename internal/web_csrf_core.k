@@ -1,4 +1,4 @@
-namespace core;
+namespace web_csrf_core;
 import std;
 
 fn is_safe_method(m: const u8[:]) -> bool {

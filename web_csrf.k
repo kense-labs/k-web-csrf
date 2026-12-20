@@ -1,6 +1,6 @@
 namespace web_csrf;
 import std;
-import .internal.core;
+import .internal.web_csrf_core;
 
 struct CsrfResult {
     ok:          bool = false,
@@ -26,7 +26,7 @@ fn verify_form(
     now_sec:         i64,
     exp_sec:         i64,
 ) -> CsrfResult {
-    if core::is_safe_method(method) {
+    if web_csrf_core::is_safe_method(method) {
         return CsrfResult { ok: true, rc: 0, safe_bypass: true };
     }
     if req_origin.len == 0 || req_origin != expected_origin {
@@ -35,7 +35,7 @@ fn verify_form(
     if cookie_tok.len < 8 || form_tok.len < 8 {
         return CsrfResult { ok: false, rc: 2, safe_bypass: false };
     }
-    if !core::ct_eq(cookie_tok, form_tok) {
+    if !web_csrf_core::ct_eq(cookie_tok, form_tok) {
         return CsrfResult { ok: false, rc: 3, safe_bypass: false };
     }
     if now_sec >= exp_sec {
