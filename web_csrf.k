@@ -8,7 +8,7 @@ struct CsrfResult {
     safe_bypass: bool = false,
 }
 
-fn csrf_diagnostic(rc: i64) -> const u8[:] {
+inline fn csrf_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "cross_origin_rejected"; }
     if rc == 2 { return "missing_or_short_csrf_token"; }
@@ -17,7 +17,7 @@ fn csrf_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_csrf_error";
 }
 
-fn verify_form(
+inline fn verify_form(
     method:          const u8[:],
     expected_origin: const u8[:],
     req_origin:      const u8[:],
